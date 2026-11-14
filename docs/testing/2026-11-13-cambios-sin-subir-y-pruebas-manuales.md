@@ -69,10 +69,10 @@ Línea «N things to review in this collection» en la vista general de la colec
 Interruptor en Preferencias > General > Privacy. Con él activo las ventanas de la app no cargan nada de otra máquina, se pausan OpenAPI sync y anuncios, y se cuenta lo bloqueado. De paso se corrigió que una opción de esa página activada y vuelta a apagar no se guardaba.
 
 ### 1.11 Rutas sugeridas desde OpenAPI
-Al escribir una ruta en la barra de URL salen las rutas de la descripción OpenAPI o Swagger que tengas a mano (la sincronizada con la colección o las abiertas en «API Specs»). Elegir una completa la ruta, el método, los parámetros y el cuerpo.
+Al escribir una ruta en la barra de URL salen las rutas de la descripción OpenAPI o Swagger que tengas a mano (la sincronizada con la colección o las abiertas en «API Specs»). Elegir una completa la ruta, el método, los parámetros, el cuerpo y las cabeceras obligatorias. También se sugieren las rutas que ya usan otras peticiones de la colección, y la fila «Look for routes on …» pide la descripción al servidor cuando tú la eliges.
 
 ### 1.12 Recuperar cambios sin guardar
-Si la app se cierra de golpe, los cambios sin guardar de las peticiones vuelven al reabrirla.
+Si la app se cierra de golpe, los cambios sin guardar de las peticiones vuelven al reabrirla, también las peticiones nuevas que nunca guardaste en una colección.
 
 ### 1.6 Documentación
 
@@ -203,10 +203,16 @@ Para provocar uno: en dos ramas, cambia la URL de la misma petición con valores
 - [ ] En una petición que ya tiene cuerpo, elige otra ruta. **Tu cuerpo no debe cambiar.**
 - [ ] Escribe `{{` en la URL: deben seguir saliendo las variables, no las rutas.
 - [ ] Prueba con una especificación grande tuya y mira si la barra de URL se siente lenta la primera vez.
+- [ ] Sin ninguna especificación abierta, en una colección con varias peticiones, escribe la ruta de otra petición: debe sugerirse.
+- [ ] Con un servidor tuyo que publique OpenAPI (FastAPI, NestJS, Spring, ASP.NET), escribe `http://localhost:PUERTO/` y elige «Look for routes on localhost:PUERTO». Debe avisar de cuántas rutas encontró y sugerirlas. Dime si tu framework usa una dirección que no se encuentra.
+- [ ] Elige una ruta que exija una cabecera o autenticación: la cabecera debe añadirse; la autenticación solo si ni la petición ni la colección tienen una.
+- [ ] Escribe solo un segmento intermedio (`/users/`) de una ruta larga (`/api/v1/users/{id}`): debe encontrarla.
 
 ### 2.16 Recuperar cambios sin guardar
 - [ ] Edita una petición guardada sin guardarla, espera dos segundos y mata la app (`kill -9` o cierra la terminal de `npm run dev`). Al reabrir, la petición debe tener tus cambios, marcada como sin guardar, y un aviso «Recovered the unsaved changes of 1 request».
-- [ ] Repite, pero cierra la app normalmente y elige «Don't save». Al reabrir **no** debe recuperar nada.
+- [ ] Repite, pero cierra la app normalmente y elige «Don't save». Al reabrir **no** debe recuperar nada. (Solo tiene prueba unitaria; no lo vi en la app real.)
+- [ ] Crea una petición nueva con el «+» de las pestañas, escribe una URL, **no la guardes** y mata la app. Al reabrir debe estar abierta con lo escrito.
+- [ ] Lo mismo con una petición nueva del espacio sin colección (scratch) del workspace. (Sin prueba e2e.)
 - [ ] Edita sin guardar, mata la app, cambia el archivo de la petición a mano y reabre. No debe recuperar el cambio viejo.
 
 ## 3. Lo que no está hecho o no pude comprobar

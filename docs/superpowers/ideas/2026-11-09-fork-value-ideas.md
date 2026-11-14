@@ -175,13 +175,13 @@ Añadidas tras repasar `reports/Debilidades de Bruno Postman Insomnia.md`. El in
 
 | # | Área | Qué dice el informe | Idea | Estado |
 |---|---|---|---|---|
-| 14 | Miedo a perder datos | Insomnia ocultó o borró peticiones al actualizar (#6585, 74 reacciones) | **Recuperar cambios sin guardar** tras un cierre inesperado | **Hecho** para peticiones ya guardadas en una colección; falta para peticiones nunca guardadas |
+| 14 | Miedo a perder datos | Insomnia ocultó o borró peticiones al actualizar (#6585, 74 reacciones) | **Recuperar cambios sin guardar** tras un cierre inesperado | **Hecho** para peticiones guardadas y nunca guardadas; falta para entornos, carpetas y ajustes de colección |
 | 15 | Miedo a perder datos | Igual | **Historial local por petición**: volver a una versión anterior de una petición aunque no se use Git | Pendiente |
 | 16 | Idioma | Issue abierto más votado de Bruno (#322, 58) | **Traducción**, empezando por español (roadmap 5.3) | Pendiente; todo lo nuevo está en inglés y escrito en el código |
 | 17 | Modo vim | Segundo issue más votado de Bruno (#2373, 57) | **Atajos vim en los editores** | Pendiente; tamaño sin comprobar |
 | 18 | Gente que deja Postman e Insomnia | Es el flujo principal de usuarios nuevos | **Primer arranque «vengo de Postman»** con informe de lo que no se pudo traducir (idea 11) | Pendiente |
 | 19 | IA | Nadie pide IA dentro del cliente; lo defendible es dar contexto a agentes externos | **Servidor MCP local, opcional**, para que un agente lea y ejecute colecciones | Pendiente; es la más grande |
-| 20 | OpenAPI | Importar OpenAPI llegó a 132 reacciones (#81); las variables de servidor se importan mal | **Importación fiel** (roadmap 5.2) y **rutas sugeridas al escribir la URL** (roadmap 6.1) | Rutas sugeridas: **hecho** en su primera versión; importación fiel: pendiente |
+| 20 | OpenAPI | Importar OpenAPI llegó a 132 reacciones (#81); las variables de servidor se importan mal | **Importación fiel** (roadmap 5.2) y **rutas sugeridas al escribir la URL** (roadmap 6.1) | Rutas sugeridas: **hecho** (descripciones locales, rutas de la colección y búsqueda en el servidor a petición); importación fiel: pendiente |
 | 21 | Pestañas | Pedido en Bruno (#1739, 17) e Insomnia (#8488, unas 40) | **Poder ocultar la barra de pestañas** | Pendiente |
 | 22 | Extensiones | #1529, 49 reacciones, coste alto | Solo una API interna mínima, sin tienda | Aplazado |
 
