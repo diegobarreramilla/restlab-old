@@ -74,6 +74,9 @@ Al escribir una ruta en la barra de URL salen las rutas de la descripción OpenA
 ### 1.12 Recuperar cambios sin guardar
 Si la app se cierra de golpe, los cambios sin guardar de las peticiones vuelven al reabrirla, también las peticiones nuevas que nunca guardaste en una colección.
 
+### 1.13 Rutas leídas del código del proyecto
+Enlazas una colección a la carpeta de su backend y RestLab sugiere sus rutas sin archivo OpenAPI: usa una descripción que ya esté en la carpeta o lee el código (Express, ASP.NET Core, FastAPI, Spring Boot, Flask). Cada colección ve solo las rutas de su proyecto.
+
 ### 1.6 Documentación
 
 `92bff2b96`, `61085ed75`, `5769a241f`: roadmap, bitácoras y decisiones aplazadas.
@@ -214,6 +217,17 @@ Para provocar uno: en dos ramas, cambia la URL de la misma petición con valores
 - [ ] Crea una petición nueva con el «+» de las pestañas, escribe una URL, **no la guardes** y mata la app. Al reabrir debe estar abierta con lo escrito.
 - [ ] Lo mismo con una petición nueva del espacio sin colección (scratch) del workspace. (Sin prueba e2e.)
 - [ ] Edita sin guardar, mata la app, cambia el archivo de la petición a mano y reabre. No debe recuperar el cambio viejo.
+
+### 2.17 Rutas leídas del código del proyecto
+Lo más valioso que puedes probar: **un proyecto real tuyo**. Solo lo probé con proyectos de ejemplo.
+- [ ] En una petición HTTP escribe `http://localhost:PUERTO/` y elige «Read routes from your project's code…». Elige la carpeta del backend. Debe avisar cuántas rutas encontró.
+- [ ] Compara las rutas sugeridas con las reales. Anota las que falten, las que sobren y las que tengan mal el prefijo.
+- [ ] Añade una ruta en el código y guarda. En un par de segundos debe sugerirse sin tocar nada en RestLab.
+- [ ] Abre el resumen de la colección (Overview): debe decir la carpeta, cuántas rutas y de dónde salen. Despliégalo y lee la indicación sobre la descripción completa de tu framework.
+- [ ] «Save as OpenAPI file»: guarda el archivo y ábrelo; debe ser un OpenAPI válido con tus rutas.
+- [ ] En **otra** colección escribe una ruta: no deben salir las rutas de la primera.
+- [ ] «Unlink» y vuelve a escribir: ya no deben sugerirse.
+- [ ] Con el servidor encendido y un framework que publique OpenAPI, elige «Look for routes on …»: al elegir una ruta deben completarse también cuerpo y parámetros.
 
 ## 3. Lo que no está hecho o no pude comprobar
 

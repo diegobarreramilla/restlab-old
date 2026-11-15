@@ -182,6 +182,7 @@ Añadidas tras repasar `reports/Debilidades de Bruno Postman Insomnia.md`. El in
 | 18 | Gente que deja Postman e Insomnia | Es el flujo principal de usuarios nuevos | **Primer arranque «vengo de Postman»** con informe de lo que no se pudo traducir (idea 11) | Pendiente |
 | 19 | IA | Nadie pide IA dentro del cliente; lo defendible es dar contexto a agentes externos | **Servidor MCP local, opcional**, para que un agente lea y ejecute colecciones | Pendiente; es la más grande |
 | 20 | OpenAPI | Importar OpenAPI llegó a 132 reacciones (#81); las variables de servidor se importan mal | **Importación fiel** (roadmap 5.2) y **rutas sugeridas al escribir la URL** (roadmap 6.1) | Rutas sugeridas: **hecho** (descripciones locales, rutas de la colección y búsqueda en el servidor a petición); importación fiel: pendiente |
+| 23 | OpenAPI | Pedido por el usuario: quien no tiene archivo OpenAPI no recibía sugerencias | **Rutas leídas del código del proyecto**, por colección (roadmap 6.1, tercera versión) | **Hecho** para Express, ASP.NET Core, FastAPI, Spring Boot y Flask; falta probar con proyectos reales |
 | 21 | Pestañas | Pedido en Bruno (#1739, 17) e Insomnia (#8488, unas 40) | **Poder ocultar la barra de pestañas** | Pendiente |
 | 22 | Extensiones | #1529, 49 reacciones, coste alto | Solo una API interna mínima, sin tienda | Aplazado |
 
