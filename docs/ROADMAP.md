@@ -12,6 +12,7 @@ Documentos relacionados, para no repetir:
 - Evidencia de usuarios: `reports/Debilidades de Bruno Postman Insomnia.md`
 - Qué conserva el nombre Bruno y qué falta de la marca: `docs/branding.md`
 - Qué llamadas de red existen: `docs/privacy/network-inventory.md`
+- Cómo se traen los cambios de Bruno y qué se trajo: `docs/upstream-sync.md`
 
 ---
 
@@ -393,7 +394,7 @@ Ninguna tiene demanda comprobada. Se construyen **pequeñas** y se validan antes
 - **Al día:** la carpeta se vigila; una ruta nueva en el código aparece sin hacer nada en la app.
 - **Separación por colección:** una colección con fuente propia (proyecto enlazado o descripción sincronizada) solo ve esas rutas. Las descripciones abiertas en «API Specs» son del workspace y sirven solo a las colecciones sin fuente propia.
 - **Dónde se guarda el enlace:** en `project-links.json` de la carpeta de datos de la app, no en la colección (la ruta solo vale en esta máquina). El documento generado no se escribe en disco salvo con «Save as OpenAPI file».
-- **Límites:** lectura por patrones de texto, no un analizador del lenguaje; se saltan dependencias y salidas de compilación; tope de 6 000 archivos. Probado con proyectos de ejemplo escritos para las pruebas, **no con proyectos reales**. Sin gemelo en la CLI (no aplica: es ayuda al escribir).
+- **Límites:** lectura por patrones de texto, no un analizador del lenguaje; se saltan dependencias y salidas de compilación; tope de 6 000 archivos. Probado el 2026-11-29 con las cinco implementaciones de RealWorld (Express en TypeScript, FastAPI, Flask, Spring Boot y ASP.NET Core): las 19 rutas de la API en cada una, con su prefijo. La prueba destapó tres fallos que ya están corregidos: routers de Express encadenados con `.use()`, métodos de Spring con importación estática y blueprints de Flask en módulos con el mismo nombre. En FastAPI, el prefijo `/api` sale de la configuración (`settings.api_prefix`), así que esas rutas se marcan incompletas. Sin gemelo en la CLI (no aplica: es ayuda al escribir).
 - Código: `bruno-electron/src/services/project-routes/` (lectores en `extractors/`), `ipc/project-routes.js`; `bruno-app` `hooks/useProjectRoutes`, `components/CollectionSettings/Overview/ProjectRoutes`. e2e `tests/autocomplete/project-routes/`.
 - **Pendiente:** paso 2c y paso 4 (salud del servidor); cabeceras y autenticación de la descripción; GraphQL; probar con especificaciones grandes (se convierte entera la primera vez); validación con usuarios (sigue siendo nivel C).
 

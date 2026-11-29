@@ -182,15 +182,31 @@ Añadidas tras repasar `reports/Debilidades de Bruno Postman Insomnia.md`. El in
 | 18 | Gente que deja Postman e Insomnia | Es el flujo principal de usuarios nuevos | **Primer arranque «vengo de Postman»** con informe de lo que no se pudo traducir (idea 11) | Pendiente |
 | 19 | IA | Nadie pide IA dentro del cliente; lo defendible es dar contexto a agentes externos | **Servidor MCP local, opcional**, para que un agente lea y ejecute colecciones | Pendiente; es la más grande |
 | 20 | OpenAPI | Importar OpenAPI llegó a 132 reacciones (#81); las variables de servidor se importan mal | **Importación fiel** (roadmap 5.2) y **rutas sugeridas al escribir la URL** (roadmap 6.1) | Rutas sugeridas: **hecho** (descripciones locales, rutas de la colección y búsqueda en el servidor a petición); importación fiel: pendiente |
-| 23 | OpenAPI | Pedido por el usuario: quien no tiene archivo OpenAPI no recibía sugerencias | **Rutas leídas del código del proyecto**, por colección (roadmap 6.1, tercera versión) | **Hecho** para Express, ASP.NET Core, FastAPI, Spring Boot y Flask; falta probar con proyectos reales |
+| 23 | OpenAPI | Pedido por el usuario: quien no tiene archivo OpenAPI no recibía sugerencias | **Rutas leídas del código del proyecto**, por colección (roadmap 6.1, tercera versión) | **Hecho** para Express, ASP.NET Core, FastAPI, Spring Boot y Flask; probado con los cinco proyectos RealWorld (2026-11-29) |
 | 21 | Pestañas | Pedido en Bruno (#1739, 17) e Insomnia (#8488, unas 40) | **Poder ocultar la barra de pestañas** | Pendiente |
 | 22 | Extensiones | #1529, 49 reacciones, coste alto | Solo una API interna mínima, sin tienda | Aplazado |
+| 24 | Compartir la API local | Pedido por el usuario (2026-11-29): probar la API local desde el móvil u otro equipo | **Compartir en la red local** (dirección y QR) y, después, **túnel con `cloudflared`** instalado por el usuario; ver la sección de abajo | Pendiente |
 
 Dos puntos que no son funciones pero pesan en la decisión de quien elige cliente:
 - **El miedo a que el proyecto «siga el camino de Postman»** aparece en casi todos los hilos. Conviene publicar por escrito qué será siempre gratis antes de decidir qué se cobra.
 - **Bruno limita en su plan gratuito lo que RestLab ya da**: Git solo con repositorios públicos y 5 sincronizaciones OpenAPI al mes.
 
 Orden propuesto: 16, 17, 15 y 18. La 19 es la más diferenciadora y la más grande.
+
+### 24. Compartir la API local · S (red local) + M (túnel)
+
+**Qué:** desde RestLab, dar una dirección para llamar a la API local (o a un mock server de RestLab) desde otro dispositivo.
+
+**Opciones estudiadas**
+- **A. Red local, primero (S):** un proxy de RestLab escucha en la IP de la red local elegida (nunca en `0.0.0.0` a ciegas) y reenvía a `localhost:PUERTO`. Muestra la dirección y un QR. No interviene ningún tercero.
+- **B. Túnel (M):** si `cloudflared` está instalado, RestLab lanza `cloudflared tunnel --url http://localhost:PUERTO` (sin cuenta), lee la dirección `*.trycloudflare.com` de su salida y la muestra con un botón de parar. No se incluye el binario en la app.
+- **Descartada, C:** `localtunnel` o un servidor de relevo propio. Obliga a mantener servidores (nube forzada) y `loca.lt` es poco fiable.
+
+**Lo que lo hace mejor que un comando en la terminal:** el proxy delante del túnel exige un token en una cabecera y registra las peticiones entrantes (quién te llama y qué); un clic comparte un mock server; se puede crear un entorno «Shared» con la dirección pública.
+
+**Reglas:** apagado por defecto y solo con una acción explícita; aviso claro de que la API queda en internet; parada automática al cerrar la app o tras un tiempo; token activado por defecto; aparece en Privacidad junto a las conexiones iniciadas por el usuario (el modo estricto no lo bloquea porque sale del proceso principal); el proceso hijo se mata con su árbol en Windows (`taskkill /T /F`). Pasa por `/security-review` antes de terminarse.
+
+**Cuándo:** la A cuando esté cerrada la etapa 1 (3.1); la B con el proxy y el registro de peticiones, después de la v1.
 
 ## Cosas que se descartaron (y por qué)
 - **Historial de peticiones en la nube:** contradice la promesa. Si algún día se hace, solo local y con tope de tamaño.
