@@ -63,7 +63,7 @@ Son nombres de formatos, interfaces o compatibilidad. Cambiarlos rompería colec
 | **Repositorio público de RestLab** | Al crearlo: dar valor a `ISSUES_URL` y `REPOSITORY_URL` en `utils/branding` |
 | **Documentación propia de RestLab** | Al publicarla: dar valor a `DOCS_URL` y devolver el elemento "Documentation" al menú Ayuda |
 | **Visor de la documentación generada** | Es un archivo compilado ajeno. Falta su fuente (proyecto OpenCollection) para poder actualizarlo con autoridad |
-| `readme.md`, traducciones y `docs/` | Siguen apuntando a Bruno |
+| `readme.md`, traducciones y `docs/` | ✅ (2026-11-29) Reescritos para RestLab en inglés y español; las traducciones de Bruno se quitaron |
 | Anuncios de Bruno (`appinfo.usebruno.com`) | Apagado por defecto. Decidir si se elimina o se apunta a un servicio propio |
 | Iconos y logo oficiales | Ver la tabla de arriba |
 

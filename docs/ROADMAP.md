@@ -52,7 +52,7 @@ Documentos relacionados, para no repetir:
 | **7. Salida de la v1** | Sin empezar |
 | **8 en adelante** (extensiones, IA que diagnostica, sincronización, versión de empresa) | Ideas ordenadas abajo |
 
-Fallos conocidos y anteriores a este trabajo: 2 pruebas de `humanizeDate` que dependen de la zona horaria (`bruno-app`) y 3 pruebas de QuickJS con saltos de línea CRLF/CR (`bruno-electron/tests/utils/collection.spec.js`). Están documentados para que no se confundan con regresiones.
+Fallos conocidos: ninguno (2026-11-29). Las 2 pruebas de `humanizeDate` fallaban porque la app mostraba un día antes las fechas sin hora al oeste de UTC; se corrigió la app y las pruebas pasan en cualquier zona horaria. Las 3 de QuickJS con CRLF/CR solo fallan si se lanza Jest sin `--experimental-vm-modules`; con `npm test --workspace=packages/bruno-electron`, que lo pasa, pasan.
 
 ---
 
@@ -78,7 +78,7 @@ Ver tabla "Pendiente" de `docs/branding.md`. Resumen:
 2. Cuando exista la documentación propia: dar valor a `DOCS_URL` y devolver "Documentation" al menú Ayuda.
 3. Decidir qué hacer con los anuncios (`appinfo.usebruno.com`, apagados por defecto): eliminarlos del todo es lo más coherente con la promesa; mantenerlos apuntando a un servicio propio solo si algún día hay algo que anunciar.
 4. Reemplazar iconos y logo cuando existan los oficiales (tabla en `docs/branding.md`).
-5. Reescribir `readme.md` y `docs/` que aún hablan de Bruno.
+5. ✅ (2026-11-29) Reescribir `readme.md` y `docs/` que aún hablan de Bruno: readme, contribución, seguridad, gobierno y publicación, en inglés y español. Se quitaron las 51 traducciones de Bruno.
 
 ---
 
@@ -135,7 +135,7 @@ Todas las metas de esta etapa son pequeñas o medianas. **Antes de cada una, ver
 | Entornos anidados ✅ (2026-11-12) | Bruno #292 (49 reacciones) | El esquema ya admite `extends` entre entornos (`packages/bruno-schema/src/collections/index.js`). Probarlo en la app antes de tocar nada; puede que solo falte descubribilidad en la interfaz | S |
 | OAuth2: reinicio del token ✅ (2026-11-12) | #4392 | Reproducir en la app: ¿se pierde el token al reiniciar? | M |
 | Certificados autofirmados ✅ parcial (2026-11-12) | #4949 | Reproducir con un servidor HTTPS de prueba con certificado propio | M |
-| Pestañas desactivables | Bruno #1739, Insomnia #8488 | `components/Tabs` y `RequestTabs`; ver si hay ajuste ya | S–M |
+| Pestañas desactivables ✅ (2026-11-29) | Bruno #1739, Insomnia #8488 | Preferencias › Display › «Show the tab bar»: oculta solo la tira de pestañas; la barra de la colección y el entorno siguen. e2e `tests/preferences/tab-bar/` | S–M |
 
 **Entornos anidados (2026-11-12) — resultado de «Verificar primero».** El fork **ya trae la función completa** y con pruebas: elegir el padre en la cabecera del entorno (`InheritsFrom`), variables heredadas en solo lectura, aviso si el padre falta, cadenas de varios niveles, secretos, en colección y en espacio de trabajo, y lectura en la CLI (`bruno-cli/src/utils/environment.js`). Cuatro especificaciones e2e en `tests/environments/environment-inheritance/`. Lo que faltaba era **descubribilidad**, no función. Se añadió sin anuncios y con la misma estética de la lista:
 - **Marcador discreto en la lista** de entornos (colección y espacio de trabajo): un icono pequeño y atenuado junto al nombre; el tooltip dice «Inherits variables from X». Solo aparece en los que heredan.
@@ -190,7 +190,7 @@ Cada una está pensada para que quien la use la note sin que la pida. Se ordenan
 | **Enviar y recibir desde la línea de comandos con la misma colección** | El agente externo del usuario ya cubre la IA ("vibecode Postman"); lo defendible es el contexto propio | M | `bru run` ya existe. Documentar el uso para agentes y, más adelante, un servidor MCP (etapa 10) |
 | **Importar desde Postman e Insomnia con informe de lo perdido** ✅ | Es el camino de entrada de quienes se van | S | Hecho en 5.3.6 |
 | **Valores por defecto sin sorpresas** | "Bait and switch" es la queja de fondo | S | Revisar que ninguna opción nueva de la base venga activa y que no existan avisos de pago ni anuncios; añadir una prueba que lo vigile (`tests/` recorriendo Preferencias) |
-| **Internacionalización** | Bruno #322 (58 reacciones) | M | La app ya usa `react-i18next`. Completar el español y dejar la guía para añadir idiomas; comprobar que lo nuevo (offline, "What's sent") usa claves y no texto fijo |
+| **Internacionalización** ✅ parcial (2026-11-29) | Bruno #322 (58 reacciones) | M | Inglés y español, elegido en Preferencias › Display (por defecto, el del sistema). Todo lo que añadió RestLab está traducido (375 claves); las pantallas de Bruno siguen en inglés. La regla para lo nuevo está en `.claude/rules/conventions.md` |
 
 ### 5.3.1 "Todo está en tu disco" en un solo lugar · S · A ✅ (2026-11-08)
 
@@ -436,8 +436,10 @@ Ninguna tiene demanda comprobada. Se construyen **pequeñas** y se validan antes
 4. **Primer uso:** que alguien nuevo cree y envíe una petición sin ayuda (el modal de bienvenida ya existe). Medirlo con la sesión 6.3.
 5. Aplicar el logo y los iconos oficiales (`docs/branding.md`).
 
-### 7.2 Avisos y notificaciones coherentes · S · P
+### 7.2 Avisos y notificaciones coherentes · S · P ✅ (2026-11-29)
 Tu observación: el aviso que baja desde arriba al crear algo no se ve bien. Criterio propuesto: lo que el usuario ve ocurrir en pantalla no necesita aviso (la fila nueva, el contador); los avisos se reservan para errores y para acciones sin resultado visible. Pasos: (1) inventariar todos los `toast.success` (`grep -rn "toast.success" packages/bruno-app/src`); (2) en los que tienen resultado visible, sustituir por un cambio en el propio elemento, como se hizo en 5.4; (3) unificar posición, duración y estilo de los que queden con el tema.
+
+**Resultado (2026-11-29).** De los 183 `toast.success` se quitaron los que anuncian algo que ya se ve: crear petición, carpeta, colección o entorno, cambiar o activar un entorno, cambiar o abrir un espacio de trabajo y formatear la consulta. Pegar conserva su aviso, porque la carpeta de destino puede estar plegada. Todos los avisos salen abajo a la derecha, con los colores del tema, y los errores duran 5 s. Las e2e que esperaban los avisos quitados ahora comprueban que no salen, o esperan lo que se ve. Quedan por revisar uno a uno los avisos de Bruno que no se tocaron.
 
 **Listo cuando:** los mockups están aprobados por ti, la implementación los sigue en claro y oscuro, y el recorrido del nuevo usuario se completó sin ayuda.
 
@@ -445,7 +447,7 @@ Tu observación: el aviso que baja desde arriba al crear algo no se ve bien. Cri
 
 ## 8. Etapa 6 — Salida de la v1
 
-### 8.1 Base interna para extensiones (ADR) · S · P
+### 8.1 Base interna para extensiones (ADR) · S · P ✅ (2026-11-29): `docs/adr/0001-extensions-seam.md`
 
 Solo documento, sin API pública. Crear `docs/adr/0001-extensions-seam.md` respondiendo:
 1. **Qué puede hacer una extensión** en su primera versión: añadir comandos a la paleta, paneles laterales, pestañas propias, temas, y reaccionar a eventos (antes de enviar, al recibir respuesta).
@@ -469,7 +471,7 @@ Solo documento, sin API pública. Crear `docs/adr/0001-extensions-seam.md` respo
 2. `/security-review`, con foco en: redacción de secretos, servidor de retorno OAuth2, lectura de archivos del visor, esquema `restlab://`.
 3. **Inventario de red completo con la red bloqueada:** arrancar con `unshare -n` o un cortafuegos, recorrer la app y confirmar que no falla nada ni intenta salir.
 4. **Compatibilidad de formato:** abrir 3 colecciones reales de Bruno (`.bru` y `.yml`), guardar sin cambios y verificar con `git diff` que no cambia nada.
-5. Corregir las dos pruebas de fecha por zona horaria y decidir qué hacer con las 3 de QuickJS.
+5. ✅ (2026-11-29) Corregir las dos pruebas de fecha por zona horaria (el fallo era de la app) y decidir qué hacer con las 3 de QuickJS (no fallan con el script del paquete).
 
 ### 8.4 Documentación mínima · S · P
 
