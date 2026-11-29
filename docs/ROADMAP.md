@@ -46,8 +46,8 @@ Documentos relacionados, para no repetir:
 | **1. Local-first** (sin telemetría, anuncios opt-in, OAuth2 por dirección local, aviso sin conexión, documentación generada sin red) | Hecho en código y pruebas; falta probar con un proveedor OAuth2 real y con la red desconectada de verdad |
 | **2. IA opcional** (apagada por defecto, claves propias, Ollama, redacción reversible de secretos, vista previa "What's sent", "Review before sending") | Hecho en código y pruebas; falta verla responder con un proveedor real |
 | **3. Rendimiento** | Medido y corregido (4.1 y 4.2); queda opcional el límite con aviso para respuestas de 10 MB o más |
-| **4. Fallos del fork y calidad de vida** | Sin empezar |
-| **5. Apuestas** (rutas desde OpenAPI, archivos) | Sin empezar, sujetas a validación |
+| **4. Fallos del fork y calidad de vida** | 5.1: 3 de 4 hechas (falta ocultar pestañas) · 5.2 importación OpenAPI fiel hecha (2026-11-29) · 5.3.1 a 5.3.6 hechas; de la tabla 5.3 quedan vim, paleta de comandos, pestañas de varias colecciones e idioma |
+| **5. Apuestas** (rutas desde OpenAPI, archivos) | 6.1 hecha en tres versiones y probada con proyectos reales; 6.2 sin empezar; falta la sesión de validación 6.3 |
 | **6. Interfaz** | Sin empezar |
 | **7. Salida de la v1** | Sin empezar |
 | **8 en adelante** (extensiones, IA que diagnostica, sincronización, versión de empresa) | Ideas ordenadas abajo |
@@ -158,7 +158,7 @@ Todas las metas de esta etapa son pequeñas o medianas. **Antes de cada una, ver
 
 **Listo cuando:** se eligen **tres** con la evidencia de la etapa 2 y cada una tiene prueba y comprobación visual.
 
-### 5.2 Importación OpenAPI fiel · M · B
+### 5.2 Importación OpenAPI fiel · M · B ✅ (2026-11-29)
 
 **Por qué:** es la base de la etapa 5; sin buena importación el autocompletado no sirve. Las quejas del informe: variables de servidor que dejan cada endpoint por corregir, host y esquemas grandes.
 
@@ -168,6 +168,15 @@ Todas las metas de esta etapa son pequeñas o medianas. **Antes de cada una, ver
 4. Comprobar la ruta de la CLI (`bru import`), que comparte el convertidor.
 
 **Listo cuando:** las tres importan sin pérdidas silenciosas y lo que no se pueda representar queda avisado (como ya hace el aviso de importación de Postman).
+
+**Resultado (2026-11-29).** Se midió con cuatro especificaciones reales descargadas, sin guardarlas en el repositorio por tamaño: Petstore 3 (19 operaciones, servidor relativo), USPTO (variables de servidor), Asana (271) y GitHub Enterprise Server (965 operaciones, 10 MB, variables `{protocol}://{hostname}` y servidores por operación). Las cuatro importaban todas sus operaciones, parámetros y cuerpos. GHES tarda 0,7 s. Lo que se perdía o quedaba mal, ya corregido:
+- **Parámetros de cookie descartados sin aviso:** ahora van juntos en una cabecera `Cookie`.
+- **API key en cookie enviada como cabecera** con el nombre de la cookie, que el servidor nunca lee: ahora va como `Cookie: nombre={{apiKey}}`, en la petición y en la colección.
+- **Variables del servidor de una operación fijadas en la petición:** en GHES, las 20 operaciones de `/manage` llevaban `hostname=HOSTNAME`, que tiene prioridad sobre el entorno. Poner tu host en el entorno no las alcanzaba. Ahora una variable que todos los entornos ya tienen con el mismo valor se deja al entorno.
+- **Servidor relativo (`/api/v3`):** se resuelve con la URL de donde vino la especificación (importar desde URL, `bru import` desde URL y la sincronización OpenAPI). Desde un archivo queda tal cual y se avisa.
+- **Informe de importación como el de Postman** (`openApiToBrunoWithReport`), solo con avisos, porque todo lo demás se importa: varios tipos de cuerpo (dice cuál se usó), varios servidores en una operación, autenticaciones alternativas (agrupadas: «271 operaciones aceptan personalAccessToken u oauth2»), esquemas sin equivalente (`openIdConnect`, `mutualTLS`), callbacks y webhooks. Sale en el aviso de importación de la app y en la salida de `bru import`.
+- **Pruebas:** 17 del convertidor (`openapi-import-fidelity.spec.js`), 1 de la CLI, 1 del informe en la app y la e2e `tests/import/openapi/import-openapi-report.spec.ts` (pasa dos veces seguidas). Las 44 e2e de `tests/import/openapi` pasan.
+- **Límites:** Swagger 2.0 se importa como antes y sin informe (`issues` vacío). Una colección importada antes de este cambio y sincronizada con OpenAPI puede mostrar como diferencia las peticiones afectadas (cookies, servidores por operación) la primera vez que se compare.
 
 ### 5.3 Mejoras pequeñas sacadas de la investigación
 
