@@ -32,7 +32,7 @@ Si un commit choca porque depende de otro que no se trajo, se descarta y se anot
 
 ### 2026-11-29: base `main` (2026-11-06) → `upstream/main` `7ebed64e7` (2026-11-27)
 
-104 commits nuevos en Bruno, en su mayoría pruebas e2e. Se trajeron 17:
+104 commits nuevos en Bruno, en su mayoría pruebas e2e. Se trajeron 18:
 
 | Bruno | Qué arregla |
 |---|---|
